@@ -1,0 +1,164 @@
+﻿@using TC_HengJiuGame.Models;
+@{
+    T_Users t_Users = new T_Users();
+    if (ViewBag.UserModel != null)
+    {
+        t_Users = ViewBag.UserModel;
+    }
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>恒久游戏管理系统</title>
+    <meta name="renderer" content="webkit">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="~/Content/layui/css/layui.css" rel="stylesheet" />
+</head>
+<body>
+    <div class="layui-layout layui-layout-admin">
+        <div class="layui-header">
+            <div class="layui-logo layui-hide-xs layui-bg-black">恒久游戏管理系统</div>
+            <!-- 头部区域（可配合layui 已有的水平导航） -->
+            <ul class="layui-nav layui-layout-left">
+                <!-- 移动端显示 -->
+                <li class="layui-nav-item layui-show-xs-inline-block layui-hide-sm" lay-header-event="menuLeft">
+                    <i class="layui-icon layui-icon-spread-left"></i>
+                </li>
+
+
+            </ul>
+            <ul class="layui-nav layui-layout-right">
+                <li class="layui-nav-item layui-hide layui-show-sm-inline-block">
+                    <a href="javascript:;">
+                        <img src="//unpkg.com/outeres@0.0.10/img/layui/icon-v2.png" class="layui-nav-img">
+                        @t_Users.UserName
+                    </a>
+                    <dl class="layui-nav-child">
+                        <dd><a onclick="Revise()">个人资料修改</a></dd>
+                        <dd><a onclick="RevPwd()">修改密码</a></dd>
+                        <dd><a onclick="Exit()">退出系统</a></dd>
+                    </dl>
+                </li>
+
+            </ul>
+        </div>
+        <div class="layui-side layui-bg-black">
+            <div class="layui-side-scroll">
+                <!-- 左侧导航区域（可配合layui已有的垂直导航） -->
+                <ul class="layui-nav layui-nav-tree" lay-filter="test">
+                    <li class="layui-nav-item layui-nav-itemed">
+                        <a class="" href="javascript:;">基本信息管理</a>
+                        <dl class="layui-nav-child">
+                            <dd><a href="javascript:;">职位管理</a></dd>
+                            <dd><a href="javascript:;">组织机构管理</a></dd>
+                            <dd><a class="a" href="javascript:;">用户管理</a></dd>
+
+                        </dl>
+                    </li>
+                    <li class="layui-nav-item">
+                        <a href="javascript:;">权限管理</a>
+                        <dl class="layui-nav-child">
+                            <dd><a href="javascript:;">员工角色管理</a></dd>
+                            <dd><a href="javascript:;">角色菜单管理</a></dd>
+                            <dd><a href="javascript:;">菜单管理</a></dd>
+                        </dl>
+                    </li>
+                    <li class="layui-nav-item">
+                        <a href="javascript:;">游戏管理</a>
+                        <dl class="layui-nav-child">
+                            <dd><a href="javascript:;">游戏大类管理</a></dd>
+                            <dd><a href="javascript:;">游戏角色管理</a></dd>
+                            <dd><a href="javascript:;">游戏皮肤管理</a></dd>
+                            <dd><a href="javascript:;">...</a></dd>
+                            <dd><a href="javascript:;">...</a></dd>
+                        </dl>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+        <div class="layui-body">
+            <!-- 内容主体区域 -->
+            <div style="padding: 15px;">
+
+                <div class="layui-card layui-panel">
+
+                </div>
+                <br><br>
+            </div>
+        </div>
+        <div class="layui-footer">
+
+        </div>
+    </div>
+    <script src="~/Content/layui/layui.js"></script>
+    <script src="~/Scripts/jquery-3.4.1.js"></script>
+    <script>
+
+        //JS
+        layui.use(['element', 'layer', 'util'], function () {
+            var element = layui.element;
+            var layer = layui.layer;
+            var util = layui.util;
+            var $ = layui.$;
+            var layer = layui.layer;
+            var util = layui.util;
+            //头部事件
+            util.event('lay-header-event', {
+                menuLeft: function (othis) { // 左侧菜单事件
+                    layer.msg('展开左侧菜单的操作', { icon: 0 });
+                }
+
+            });
+
+
+
+        })
+        function RevPwd() {
+            layer.open({
+                type: 2, // page 层类型
+                area: ['500px', '400px'],
+                title: '修改密码',
+                shade: 0.6, // 遮罩透明度
+                shadeClose: false, // 点击遮罩区域，关闭弹层
+                maxmin: true, // 允许全屏最小化
+                anim: 0, // 0-6 的动画形式，-1 不开启
+                content: '/Home/Pwd'
+            });
+        }
+
+        function Revise() {
+            layer.open({
+                type: 2, // page 层类型
+                area: ['800px', '600px'],
+                title: '修改个人信息',
+                shade: 0.6, // 遮罩透明度
+                shadeClose: false, // 点击遮罩区域，关闭弹层
+                maxmin: true, // 允许全屏最小化
+                anim: 0, // 0-6 的动画形式，-1 不开启
+                content: '/Home/Revise'
+            });
+        }
+
+        function Exit() {
+            
+                $.ajax({
+                    url: '/Home/Index',
+                    type: 'POST',
+                    success: function () {
+                        window.location.href = '/Login/Index';
+
+                    }
+                });
+        }
+
+
+
+
+
+    </script>
+</body>
+</html>

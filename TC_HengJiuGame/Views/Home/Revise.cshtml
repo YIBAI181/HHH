@@ -1,0 +1,164 @@
+﻿@using TC_HengJiuGame.Models;
+@{
+    T_Users t_Users = new T_Users();
+    if (ViewBag.UserModel != null)
+    {
+        t_Users = ViewBag.UserModel;
+    }
+}
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Demo</title>
+
+    <link href="~/Content/layui/css/layui.css" rel="stylesheet" />
+    <style>
+        .layui-input {
+            width: 230px;
+        }
+
+        .layui-inline {
+            margin-left: 30px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 给容器追加 class="layui-form-pane"，即可显示为方框风格 -->
+    <form class="layui-form layui-form-pane" action="">
+        <input type="hidden" name="ID" value="@t_Users.ID" />
+        <div class="layui-form-item" style="margin-top:30px;">
+            <div class="layui-inline">
+                <label class="layui-form-label">用户账号</label>
+                <div class="layui-input-block">
+                    <input type="text" name="UserCode" value="@t_Users.UserCode" autocomplete="off" placeholder="" class="layui-input">
+                </div>
+            </div>
+            <div class="layui-inline">
+                <label class="layui-form-label">用户姓名</label>
+                <div class="layui-input-block">
+                    <input type="text" name="UserName" value="@t_Users.UserName" autocomplete="off" placeholder="" class="layui-input">
+                </div>
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <div class="layui-inline">
+                <label class="layui-form-label">生日</label>
+                <div class="layui-input-block">
+                    <input type="text" name="BirthDay" value="@(t_Users.BirthDay.HasValue ? t_Users.BirthDay.Value.ToString("yyyy-MM-dd") : "")" id="birthday" autocomplete="off" class="layui-input">
+                </div>
+            </div>
+            <div class="layui-inline">
+                <label class="layui-form-label">电话</label>
+                <div class="layui-input-block">
+                    <input type="text" name="Tel" value="@t_Users.Tel" autocomplete="off" placeholder="" class="layui-input">
+                </div>
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <div class="layui-inline">
+                <label class="layui-form-label">邮箱</label>
+                <div class="layui-input-block">
+                    <input type="text" name="Email" value="@t_Users.Email" id="date1" autocomplete="off" class="layui-input">
+                </div>
+
+            </div>
+
+            <div class="layui-inline">
+                <label class="layui-form-label">籍贯</label>
+                <div class="layui-input-block">
+                    <input type="text" name="NativePlace" value="@t_Users.NativePlace" autocomplete="off" placeholder="" class="layui-input">
+                </div>
+            </div>
+        </div>
+
+       
+
+        <div class="layui-form-item">
+            <div class="layui-inline">
+                <label class="layui-form-label">性别</label>
+                <div class="layui-input-block">
+                    <input type="radio" name="Sex" value="true" title="男" @(t_Users.Sex == true?"checked":"")>
+                    <input type="radio" name="Sex" value="false" title="女" @(t_Users.Sex == false?"":"checked")>
+                </div>
+            </div>
+
+            
+        </div>
+
+
+
+        <div class="layui-form-item layui-form-text" style="width: 715px; margin-left: 30px; ">
+            <label class="layui-form-label">地址</label>
+            <div class="layui-input-block">
+                <input type="text" name="Address" id="date1" value="@t_Users.Address" style="width:715px;" autocomplete="off" class="layui-input">
+                
+            </div>
+            <div class="layui-form-item" style="text-align:center;margin-top:10px;">
+
+                <button class="layui-btn" lay-submit lay-filter="demo2">立即提交</button>
+                <button type="reset" class="layui-btn layui-bg-orange">已修改，跳转登录</button>
+            </div>
+        </div>
+
+
+
+
+    </form>
+
+    <!-- 请勿在项目正式环境中引用该 layui.js 地址 -->
+    <script src="~/Scripts/jquery-3.4.1.js"></script>
+    <script src="~/Content/layui/layui.js"></script>
+    <script>
+        layui.use(['form'], function () {
+            var form = layui.form;
+            var layer = layui.layer;
+            var laydate = layui.laydate;
+
+            // 初始化日期选择器
+            laydate.render({
+                elem: '#birthday',
+                type: 'date',
+                format: 'yyyy-MM-dd',
+                theme: 'default',
+                trigger: 'click'
+            });
+
+            // 提交事件
+            form.on('submit(demo2)', function (data) {
+                var field = data.field; // 获取表单字段值
+
+                layer.alert(JSON.stringify(field), {
+                    title: '当前填写的字段值'
+                });
+                // 此处可执行 Ajax 等操作
+                
+                $.ajax({
+                    url: "/Home/Revision",
+                    type: "post",
+                    data: field,
+                    success: function (res) {
+                        if (res.code == 0) {
+                            layer.msg(res.msg, { icon: 6, time: 1500 }, function () {
+                                var index = parent.layer.getFrame.index(window.name);
+                                parent.layer.close(index);
+                            });
+                        } else {
+                            layer.msg(res.msg, { icon: 5, time: 1500});
+                        }
+                    }
+                })
+
+
+
+
+                return false; // 阻止默认 form 跳转
+            });
+        });
+    </script>
+
+</body>
+</html>

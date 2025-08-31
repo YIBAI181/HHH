@@ -1,0 +1,369 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>用户注册</title>
+    <link href="//unpkg.com/layui@2.11.5/dist/css/layui.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .register-container {
+            width: 100%;
+            max-width: 480px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+        }
+
+        .register-header {
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .register-header h2 {
+            margin: 0;
+            font-weight: 600;
+            font-size: 24px;
+        }
+
+        .register-header p {
+            margin: 8px 0 0;
+            opacity: 0.9;
+        }
+
+        .register-body {
+            padding: 25px;
+        }
+
+        .demo-reg-container {
+            width: 100%;
+        }
+
+        .layui-form-item {
+            margin-bottom: 20px;
+        }
+
+        .layui-input {
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .layui-input:focus {
+            border-color: #2575fc;
+            box-shadow: 0 0 0 3px rgba(37, 117, 252, 0.2);
+        }
+
+        .layui-btn-fluid {
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            border: none;
+            border-radius: 6px;
+            height: 44px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .layui-btn-fluid:hover {
+            opacity: 0.95;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 117, 252, 0.3);
+        }
+
+        .demo-reg-other {
+            text-align: center;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+            margin-top: 20px;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon.qq {
+            background: #3492ed;
+        }
+
+        .social-icon.wechat {
+            background: #4daf29;
+        }
+
+        .social-icon.weibo {
+            background: #cf1900;
+        }
+
+        .social-icon:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .form-row .layui-form-item {
+            flex: 1;
+        }
+
+        .agreement {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .agreement a {
+            margin-left: 5px;
+            color: #2575fc;
+            text-decoration: none;
+        }
+
+        .agreement a:hover {
+            text-decoration: underline;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 15px;
+            color: #666;
+        }
+
+        .login-link a {
+            color: #2575fc;
+            text-decoration: none;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        
+
+            .register-body {
+                padding: 20px;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        
+    </style>
+</head>
+<body>
+    <div class="register-container">
+        <div class="register-header">
+            <h2><i class="fas fa-user-plus"></i> 用户注册</h2>
+            <p>欢迎加入我们的社区</p>
+        </div>
+
+        <div class="register-body">
+            <form class="layui-form" id="registerForm">
+                <div class="demo-reg-container">
+                    <div class="layui-form-item">
+                        <div class="layui-input-wrap">
+                            <div class="layui-input-prefix">
+                                <i class="layui-icon layui-icon-cellphone"></i>
+                            </div>
+                            <input type="text" name="Tel" value="" lay-verify="required|phone" placeholder="手机号" lay-reqtext="请填写手机号" autocomplete="off" class="layui-input" id="reg-cellphone">
+                        </div>
+                    </div>
+
+                    <div class="layui-form-item">
+                        <div class="layui-input-wrap">
+                            <div class="layui-input-prefix">
+                                <i class="layui-icon layui-icon-password"></i>
+                            </div>
+                            <input type="password" name="PassWord" value="" lay-verify="required" placeholder="密码" autocomplete="off" class="layui-input" id="reg-password" lay-affix="eye">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="layui-form-item">
+                            <div class="layui-input-wrap">
+                                <div class="layui-input-prefix">
+                                    <i class="layui-icon layui-icon-username"></i>
+                                </div>
+                                <input type="text" name="UserCode" value="" lay-verify="required" placeholder="昵称" autocomplete="off" class="layui-input" lay-affix="clear">
+                            </div>
+                        </div>
+
+                        <div class="layui-form-item">
+                            <div class="layui-input-wrap">
+                                <div class="layui-input-prefix">
+                                    <i class="layui-icon layui-icon-username"></i>
+                                </div>
+                                <input type="text" name="UserName" value="" lay-verify="required" placeholder="姓名" autocomplete="off" class="layui-input" lay-affix="clear">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="layui-form-item">
+                            <div class="layui-form">
+                                <label>性别：</label>
+                                <input type="radio" name="Sex" value="true" title="男" checked>
+                                <input type="radio" name="Sex" value="false" title="女">
+                            </div>
+                        </div>
+
+                        <div class="layui-form-item">
+                            <div class="layui-input-wrap">
+                                <div class="layui-input-prefix">
+                                    <i class="layui-icon layui-icon-date"></i>
+                                </div>
+                                <input type="text" name="BirthDay"  value="" id="birthday" lay-verify="required" placeholder="生日" autocomplete="off" class="layui-input" lay-affix="clear">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="layui-form-item">
+                        <div class="layui-input-wrap">
+                            <div class="layui-input-prefix">
+                                <i class="layui-icon layui-icon-location"></i>
+                            </div>
+                            <input type="text" name="NativePlace" value=""  lay-verify="required" placeholder="籍贯" autocomplete="off" class="layui-input" lay-affix="clear">
+                        </div>
+                    </div>
+
+                    <div class="layui-form-item">
+                        <div class="layui-input-wrap">
+                            <div class="layui-input-prefix">
+                                <i class="layui-icon layui-icon-location"></i>
+                            </div>
+                            <input type="text" name="Address" value="" lay-verify="required" placeholder="住址" autocomplete="off" class="layui-input" lay-affix="clear">
+                        </div>
+                    </div>
+
+                    <div class="layui-form-item">
+                        <div class="layui-input-wrap">
+                            <div class="layui-input-prefix">
+                                <i class="layui-icon layui-icon-email"></i>
+                            </div>
+                            <input type="text" name="Email" value="" lay-verify="primary" placeholder="邮箱" autocomplete="off" class="layui-input" lay-affix="clear" >
+                        </div>
+                    </div>
+
+                    <div class="agreement">
+                        <input type="checkbox" name="agreement" lay-verify="required" lay-skin="primary" title="同意">
+                        <a href="#terms" target="_blank">
+                            <ins>用户协议和隐私政策</ins>
+                        </a>
+                    </div>
+
+                    <div class="layui-form-item">
+                        <button class="layui-btn layui-btn-fluid" lay-submit lay-filter="demo-reg">
+                            <i class="fas fa-user-plus"></i> 立即注册
+                        </button>
+                    </div>
+
+                    <div class="demo-reg-other">
+                        <label>社交账号注册</label>
+                        <div class="social-icons">
+                            <a href="javascript:;" class="social-icon qq">
+                                <i class="layui-icon layui-icon-login-qq"></i>
+                            </a>
+                            <a href="javascript:;" class="social-icon wechat">
+                                <i class="layui-icon layui-icon-login-wechat"></i>
+                            </a>
+                            <a href="javascript:;" class="social-icon weibo">
+                                <i class="layui-icon layui-icon-login-weibo"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="login-link">
+                        已有账号？<a href="/Login/Index">立即登录</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js"></script>
+    <script src="//unpkg.com/layui@2.11.5/dist/layui.js"></script>
+    <script>
+        // 使用layui的use方法正确加载模块
+        layui.use(['form', 'layer', 'laydate'], function () {
+            var form = layui.form;
+            var layer = layui.layer;
+            var laydate = layui.laydate;
+            var $ = layui.$;
+
+            // 初始化日期选择器
+            laydate.render({
+                elem: '#birthday',
+                type: 'date',
+                format: 'yyyy-MM-dd',
+                theme: 'default',
+                trigger: 'click'
+            });
+
+            // 提交事件
+            form.on('submit(demo-reg)', function (data) {
+                var field = data.field; // 获取表单字段值
+
+                // 是否勾选同意
+                if (!field.agreement) {
+                    layer.msg('您必须勾选同意用户协议才能注册');
+                    return false;
+                }
+
+                console.log(field);
+
+                // 显示加载中
+                var loadIndex = layer.load(1, {
+                    shade: [0.1, '#fff']
+                });
+
+                // 发送AJAX请求
+                $.ajax({
+                    url: "/Login/Add",
+                    type: "POST",
+                    data: field,
+                    success: function (res) {
+
+                        if (res.code == 0) {
+                            layer.msg('注册成功', { icon: 1, time: 1500 }, function () {
+                                // 这里可以跳转到首页
+                                window.location.href = "/Login/Index";
+                            });
+                        } else {
+                            layer.msg('注册失败', { icon: 2 });
+                        }
+                    }
+                });
+
+                return false; // 阻止默认 form 跳转
+            });
+        });
+    </script>
+</body>
+</html>

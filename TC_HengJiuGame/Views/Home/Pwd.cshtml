@@ -1,0 +1,123 @@
+﻿@using TC_HengJiuGame.Models;
+@{
+    T_Users t_Users = new T_Users();
+    if (ViewBag.UserModel != null)
+    {
+        t_Users = ViewBag.UserModel;
+    }
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Demo</title>
+    <!-- 请勿在项目正式环境中引用该 layui.css 地址 -->
+    <link href="//unpkg.com/layui@2.11.6/dist/css/layui.css" rel="stylesheet">
+</head>
+<body>
+    <style>
+        .demo-login-container {
+            width: 320px;
+            margin: 21px auto 0;
+        }
+
+        .demo-login-other .layui-icon {
+            position: relative;
+            display: inline-block;
+            margin: 0 2px;
+            top: 2px;
+            font-size: 26px;
+        }
+    </style>
+    <form class="layui-form">
+        <input type="hidden" name="ID" value="@t_Users.ID" />
+        <div class="demo-login-container">
+            <div class="layui-form-item">
+                <div class="layui-input-wrap">
+                    <div class="layui-input-prefix">
+                        <i class="layui-icon layui-icon-password"></i>
+                    </div>
+                    <input type="password" name="oldPassWord" value="" lay-verify="required" placeholder="密   码" lay-reqtext="请填写密码" autocomplete="off" class="layui-input" lay-affix="eye">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <div class="layui-input-wrap">
+                    <div class="layui-input-prefix">
+                        <i class="layui-icon layui-icon-password"></i>
+                    </div>
+                    <input type="password" name="newPassword" value="" lay-verify="required" placeholder="新密码" lay-reqtext="请填写新密码" autocomplete="off" class="layui-input" lay-affix="eye">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <div class="layui-input-wrap">
+                    <div class="layui-input-prefix">
+                        <i class="layui-icon layui-icon-password"></i>
+                    </div>
+                    <input type="password" name="confirmPassword" value="" lay-verify="required" placeholder="确认密码" lay-reqtext="请确认新密码" autocomplete="off" class="layui-input" lay-affix="eye">
+                </div>
+            </div>
+
+            <div class="layui-form-item">
+                <button type="submit" class="layui-btn layui-btn-fluid" lay-submit lay-filter="demo-login">修改</button>
+            </div>
+
+        </div>
+    </form>
+
+    <!-- 请勿在项目正式环境中引用该 layui.js 地址 -->
+    <script src="~/Scripts/jquery-3.4.1.js"></script>
+    <script src="~/Content/layui/layui.js"></script>
+    <script>
+        layui.use(function () {
+            var form = layui.form;
+            var layer = layui.layer;
+            // 提交事件
+            form.on('submit(demo-login)', function (data) {
+                var field = data.field; // 获取表单字段值
+
+
+                // 前端验证
+                @*if (field.Password === field.newPassword) {
+                    layer.msg('新密码不能与旧密码相同', { icon: 5, time: 2000 });
+                    return false;
+                }
+
+                if (field.newPassword !== field.confirmPassword) {
+                    layer.msg('新密码与确认密码不一致', { icon: 5, time: 2000 });
+                    return false;
+                }*@
+                // 显示填写结果，仅作演示用
+                layer.alert(JSON.stringify(field), {
+                    title: '当前填写的字段值'
+                });
+                // 此处可执行 Ajax 等操作
+                $.ajax({
+                    url: "/Home/PassWord",
+                    type: "post",
+                    data: field ,
+                    dataType: "json",
+                    success: function (res) {
+                        if (res.code == 0) {
+                            layer.msg(res.msg || '密码修改成功', { icon: 6, time: 1500 }, function () {
+                                // 关闭当前层（如果是在弹窗中）
+                                var index = parent.layer.getFrameIndex(window.name);
+                                if (index) {
+                                    parent.layer.close(index);
+                                    // 可以通知父页面刷新
+                                    parent.location.reload();
+                                }
+                            });
+                        } else {
+                            layer.msg(res.msg || '修改失败，请重试', { icon: 5, time: 2000 });
+                        }
+                    },
+                });
+                return false; // 阻止默认 form 跳转
+            });
+        });
+    </script>
+
+</body>
+</html>
